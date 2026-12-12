@@ -1,0 +1,8 @@
+#include <stdio.h>
+#include <math.h>
+int main(){
+    int x=0;
+    printf("Enter seconds to convert");
+    scanf("%d",&x);
+    printf("%d hours  %d minutes %d seconds",x/3600,(x%3600)/60,x%60);
+}
