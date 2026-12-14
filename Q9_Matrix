@@ -1,0 +1,24 @@
+#include <stdio.h>
+int main(){
+    int sum=0,d1=0,d2=0;//commas
+    int x[4][4]={0};
+    for(int i=0;i<4;i++){
+        for(int j=0;j<4;j++){
+            printf("Enter an element\n");
+            scanf("%d",&x[i][j]);
+            sum+=x[i][j];
+            if(i==j){d1+=x[i][j];}
+            if(i+j==3){d2+=x[i][j];}
+            
+        }
+    }
+    printf("Matrix\n");
+    for(int i=0;i<4;i++){
+        for(int j=0;j<4;j++){
+            printf("%d ",x[i][j]);}
+        printf("\n");
+    }
+    printf("the sum is %d\n",sum);
+    printf("the sum is d1= %d\n",d1);
+    printf("the sum is d2= %d\n",d2);
+}
