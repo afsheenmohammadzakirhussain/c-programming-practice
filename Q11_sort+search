@@ -1,0 +1,42 @@
+#include <stdio.h>
+int main(){
+    int n,low=0,found=-1;
+    printf("Enter n");
+    scanf("%d",&n);
+    int high=n-1;
+    int x[n];
+    for(int i=0;i<n;i++){
+        printf("Enter a number");
+        scanf("%d",&x[i]);}
+    for(int i=0;i<n;i++){
+        for(int j=0;j<n-i-1;j++){
+            if(x[j]>x[j+1]){
+                int y=x[j+1];
+                x[j+1]=x[j];
+                x[j]=y;
+            }
+        }
+    }
+    printf("Enter element to be searched");
+    int target;
+    scanf("%d",&target);
+    while (low<=high){
+        int mid=(high+low)/2;
+        if(x[mid]==target){
+            found=mid;
+            printf("%d",found);
+            break;
+        }        
+        else if (x[mid]<target){
+            low=mid+1;
+        }
+        else{
+            high=mid-1;
+        }
+
+    }
+    if(found==-1){
+        printf("not found");
+    }
+    
+}
