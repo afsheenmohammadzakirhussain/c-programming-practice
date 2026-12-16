@@ -1,0 +1,25 @@
+#include <stdio.h>
+#include <ctype.h>                     
+int main(){
+    int c, last = '\n', inword = 0;     
+    int count_c = 0, count_w = 0, count_l = 0;  
+    FILE *p = fopen("sample1.txt", "r");        
+    if (p == NULL){                             
+        printf("File not found\n");
+        return 1;}
+    while ((c = fgetc(p)) != EOF){     
+        count_c++;                     
+        if (c == '\n'){
+            count_l++;}                 
+        if (isspace(c)){ // space, tab, newline or \r
+            inword = 0;}
+        else if (!inword){             
+            inword = 1;
+            count_w++;}
+        last = c;                    
+    }
+    if (last != '\n'){                 
+        count_l++;}                   
+    printf("The character,word,line count is %d,%d,%d\n", count_c, count_w, count_l);
+    fclose(p);                         
+}
