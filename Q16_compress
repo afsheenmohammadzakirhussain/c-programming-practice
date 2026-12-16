@@ -1,1 +1,22 @@
-
+#include <stdio.h>
+void compress(char x[],char y[],int n,int j){
+    if(x[n]=='\0'){
+        y[j]='\0';
+    return;}
+    else{
+        int count=0;
+        for(int k=n;x[k]==x[n];k++){
+            count++;}
+        y[j]=x[n];
+        j++;
+        y[j]=count+'0';
+        j++;
+        compress(x,y,n+count,j);}
+}
+int main(){
+    char x[] = "aaaabbbbbbcc";        
+    char y[100];                     
+    compress(x, y,0,0);             
+    printf("%s\n", y);                 
+    return 0;            
+}
