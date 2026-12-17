@@ -9,7 +9,7 @@
         total+=5;}
     for(i=101;i<=300&&i<=units;i++){
         total+=8;}
-    for(i=301;i<=units&&i<=units;i++){
+    for(i=301;i<=units;i++){
         total+=10;}
     printf("%d",total)    ;
  }
