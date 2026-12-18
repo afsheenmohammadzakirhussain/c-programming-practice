@@ -1,25 +1,18 @@
 #include <stdio.h>
-void removex(int x[], int *n, int index) {
+void removex(int x[], int index, int *n) {
     for (int k = index; k < *n - 1; k++) {
         x[k] = x[k + 1];}
     (*n)--;}
 int main() {
-    int x[] = {5, 2, 5, 4, 5, 5, 4, 5, 6, 4, 11, 5, 3};
+    int x[] = {5, 3, 4, 1, 1, 2, 2, 3, 5, 1, 11, 13, 1};
     int n = sizeof(x) / sizeof(x[0]);
     for (int i = 0; i < n; i++) {
-        int count = 0;
-        for (int j = 0; j < n; j++) {
-            if (x[j] == x[i]) count++;}
-        if (count > 1){
-            for (int c = 0; c < count - 1; c++) {
-                 for (int j = i + 1; j < n; j++) {
-                    if (x[j] == x[i]) {
-                        removex(x, &n, j);
-                        break;}
-                }
-            }
-        }
-    }
+        for (int j = i + 1; j < n; ) {
+            if (x[j] == x[i])
+                removex(x, j, &n);  
+            else
+                j++;}}
     for (int i = 0; i < n; i++) {
         printf("%d ", x[i]);}
+    return 0;
 }
