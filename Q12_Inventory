@@ -8,23 +8,27 @@ typedef struct{
 int main(){
     int n;
     int hq=0,hp=0;
-    float finaltotal=0;
+    double finaltotal=0;
     printf("Enter n");
-    scanf("%d",&n);
+    if (scanf("%d", &n) != 1 || n <= 0) {
+        printf("Invalid n\n");
+        return 0;}
     Product items[n];
     for(int i=0;i<n;i++){
-        printf("Enter product id , name , quantity , price");
-        scanf("%d %s %d %f",&items[i].ID,items[i].Name,&items[i].quantity,&items[i].price);
+        printf("Enter product id , first name , quantity , price with spaces");
+        if (scanf("%d %49s %d %f", &items[i].ID, items[i].Name,
+                  &items[i].quantity, &items[i].price) != 4) {
+            printf("Invalid input\n");
+            return 0;}
         finaltotal+=items[i].quantity*items[i].price;
         if(items[i].quantity>items[hq].quantity){
             hq=i;}
         if(items[i].price > items[hp].price){
             hp=i;}
     }
-    printf("\nTotal value %f\n", finaltotal);
+    printf("\nTotal value %lf\n", finaltotal);
     printf("Product with highest quantity: ID %d, Name %s, Quantity %d, Price %.2f\n",
            items[hq].ID, items[hq].Name, items[hq].quantity, items[hq].price);
     printf("Product with highest price: ID %d, Name %s, Quantity %d, Price %.2f\n",
-           items[hp].ID, items[hp].Name, items[hp].quantity, items[hp].price);
-    return 0;
+          items[hp].ID, items[hp].Name, items[hp].quantity, items[hp].price);
 }
