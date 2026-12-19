@@ -1,7 +1,10 @@
 #include <stdio.h>
-int main(){
-    int x=0;
-    printf("Enter seconds to convert");
-    scanf("%d",&x);
-    printf("%d hours  %d minutes %d seconds",x/3600,(x%3600)/60,x%60);
+int main() {
+    int x;
+    printf("Enter seconds to convert: ");
+    if (scanf("%d", &x) == 1 && x >= 0) {
+        printf("%d hours %d minutes %d seconds\n", x / 3600, (x % 3600) / 60, x % 60);}
+    else {
+        printf("Invalid input\n");
+    }
 }
