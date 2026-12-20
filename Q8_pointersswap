@@ -1,12 +1,26 @@
 #include <stdio.h>
 int main(){
-    int x[]={2,10,3,1,5,6,1};
-    int *p=x,z;
-    int size=sizeof(x)/sizeof(x[0]);
-    for(;p+1<size+x;p+=2){
+    int x[100];
+    int n;
+    printf("Enter number of elements (2-100): ");
+    if (scanf("%d", &n) != 1 || n < 2 || n > 100) {
+        printf("Invalid size\n");
+        return 1;
+    }
+    int *p;
+    printf("Enter %d numbers: ", n);
+    for (p = x; p < x + n; p++) {
+        if (scanf("%d", p) != 1) {
+            printf("Invalid input\n");
+            return 1;
+        }
+    }
+    p=x;
+    int z;
+    for(;p+1<n+x;p+=2){
         z =*p;
         *p=*(p+1);
         *(p+1)=z;}
-    for (p=x;p< size+x; p++){
+    for (p=x;p< n+x; p++){
         printf("%d ", *p);}
 }
