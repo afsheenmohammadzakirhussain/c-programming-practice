@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <string.h>
 void compress(const char x[],char y[],int n,int j){
     if(x[n]=='\0'){
         y[j]='\0';
@@ -9,7 +10,13 @@ void compress(const char x[],char y[],int n,int j){
     j += sprintf(y + j, "%c%d", x[n], count);
     compress(x,y,n+count,j);}
 int main(){
-    char x[] = "aaabbbbc";        
+    char x[100]="";
+    printf("Enter a string: ");
+    if (fgets(x, sizeof(x), stdin) == NULL) {
+        printf("Input error\n");
+        return 1;
+    }
+    x[strcspn(x, "\n")] = '\0';      
     char y[100];                     
     compress(x, y,0,0);             
     printf("%s\n", y);                 
